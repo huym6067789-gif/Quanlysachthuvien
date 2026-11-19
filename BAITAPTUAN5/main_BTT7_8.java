@@ -1,29 +1,26 @@
-import java.util.ArrayList;
-
-//yêu cầu 3:
 public class main_BTT7_8 {
-    public static void main(String[] args){
-        Sach sach1 = new Sach("S01","Lạp trình JAVA cơ bản","Nguyễn Văn A", 2022,10);
-        Sach sach2 = new Sach("S02","Cấu trúc dữ liệu và giải thuật","Trần Văn B", 2020,5);
+    public static void main(String[] args) {
+        // Yêu cầu 4: tạo đối tượng bằng constructor đầy đủ tham số
+        Sach sach1 = new Sach("S01", "Lập trình Java cơ bản", "Nguyễn Văn A", 2022, 10);
+        sach1.hienThiThongTin();
 
-        System.out.println("THONG TIN TUNG CUON SACH");
+        // Yêu cầu 2: dùng getter để đọc dữ liệu
+        System.out.println("\nTiêu đề: " + sach1.getTieuDe() + " | Số lượng: " + sach1.getSoLuong());
 
-        sach1.hienthithongtin();
+        // Yêu cầu 3: dữ liệu sai bị setter từ chối, giá trị cũ được giữ nguyên
         System.out.println();
-        sach2.hienthithongtin();
+        sach1.setSoLuong(-5);
+        sach1.setNamXuatBan(3000);
 
+        // Yêu cầu 2: dùng setter để sửa dữ liệu hợp lệ
+        sach1.setSoLuong(20);
+        sach1.setNamXuatBan(2023);
+        System.out.println();
+        sach1.hienThiThongTin();
 
-        // yêu cầu 4:
-
-        ArrayList<Sach> danhsachSach = new ArrayList<>();
-        danhsachSach.add(sach1);
-        danhsachSach.add(sach2);
-        danhsachSach.add(new Sach("S03","Cơ sở dữ liệu","lê thị D",2021,8));
-
-        System.out.println("Tổng số sách trong thư viện:" + danhsachSach.size() +"cuốn) ");
-            for(Sach s : danhsachSach){
-                s.hienthithongtin();
-                System.out.println();
-            }
+        // Yêu cầu 3 + 4: constructor cũng kiểm tra dữ liệu thông qua setter
+        System.out.println();
+        Sach sach2 = new Sach("S02", "Cấu trúc dữ liệu", "Trần Văn B", 2030, -2);
+        sach2.hienThiThongTin();
     }
 }
