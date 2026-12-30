@@ -5,36 +5,34 @@ public class SachGiaoKhoa extends Sach {
         super();
     }
 
-    public SachGiaoKhoa(String maSach, String tenSach, String nhaXuatBan, String ngayNhap,
-                        double donGia, int soLuong, String tinhTrang) {
-        super(maSach, tenSach, nhaXuatBan, ngayNhap, donGia, soLuong);
-        this.tinhTrang = tinhTrang;
+    public SachGiaoKhoa(String maSach, String tenSach, String nhaXuatBan, int namXuatBan,
+                        String ngayNhap, double donGia, int soLuong, String tinhTrang)
+            throws DuLieuKhongHopLeException {
+        super(maSach, tenSach, nhaXuatBan, namXuatBan, ngayNhap, donGia, soLuong);
+        setTinhTrang(tinhTrang);
     }
 
     public String getTinhTrang() {
         return tinhTrang;
     }
 
-    public void setTinhTrang(String tinhTrang) {
-        this.tinhTrang = tinhTrang;
+    public void setTinhTrang(String tinhTrang) throws DuLieuKhongHopLeException {
+        if (tinhTrang == null) {
+            throw new DuLieuKhongHopLeException("Tinh trang khong duoc de trong!");
+        }
+        String chuanHoa = tinhTrang.trim().toLowerCase();
+        if (!chuanHoa.equals("moi") && !chuanHoa.equals("mới")
+                && !chuanHoa.equals("cu") && !chuanHoa.equals("cũ")) {
+            throw new DuLieuKhongHopLeException("Tinh trang chi duoc nhap 'Moi' hoac 'Cu'!");
+        }
+        this.tinhTrang = tinhTrang.trim();
     }
 
     @Override
-    public void nhapThongTin() {
-        System.out.print("Nhap ma sach: ");
-        maSach = sc.nextLine().trim();
-        System.out.print("Nhap ten sach: ");
-        tenSach = sc.nextLine().trim();
-        System.out.print("Nhap nha xuat ban: ");
-        nhaXuatBan = sc.nextLine().trim();
-        System.out.print("Nhap ngay nhap: ");
-        ngayNhap = sc.nextLine().trim();
-        System.out.print("Nhap don gia: ");
-        donGia = Double.parseDouble(sc.nextLine().trim().replace(",", "."));
-        System.out.print("Nhap so luong: ");
-        soLuong = Integer.parseInt(sc.nextLine().trim());
+    public void nhapThongTin() throws DuLieuKhongHopLeException {
+        nhapThongTinChung(true);
         System.out.print("Nhap tinh trang (Moi/Cu): ");
-        tinhTrang = sc.nextLine().trim();
+        setTinhTrang(sc.nextLine());
     }
 
     @Override

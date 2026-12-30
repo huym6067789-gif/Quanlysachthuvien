@@ -5,36 +5,33 @@ public class SachThamKhao extends Sach {
         super();
     }
 
-    public SachThamKhao(String maSach, String tenSach, String nhaXuatBan, String ngayNhap,
-                        double donGia, int soLuong, double thue) {
-        super(maSach, tenSach, nhaXuatBan, ngayNhap, donGia, soLuong);
-        this.thue = thue;
+    public SachThamKhao(String maSach, String tenSach, String nhaXuatBan, int namXuatBan,
+                        String ngayNhap, double donGia, int soLuong, double thue)
+            throws DuLieuKhongHopLeException {
+        super(maSach, tenSach, nhaXuatBan, namXuatBan, ngayNhap, donGia, soLuong);
+        setThue(thue);
     }
 
     public double getThue() {
         return thue;
     }
 
-    public void setThue(double thue) {
+    public void setThue(double thue) throws DuLieuKhongHopLeException {
+        if (thue < 0) {
+            throw new DuLieuKhongHopLeException("Thue khong duoc am!");
+        }
         this.thue = thue;
     }
 
     @Override
-    public void nhapThongTin() {
-        System.out.print("Nhap ma sach: ");
-        maSach = sc.nextLine().trim();
-        System.out.print("Nhap ten sach: ");
-        tenSach = sc.nextLine().trim();
-        System.out.print("Nhap nha xuat ban: ");
-        nhaXuatBan = sc.nextLine().trim();
-        System.out.print("Nhap ngay nhap: ");
-        ngayNhap = sc.nextLine().trim();
-        System.out.print("Nhap don gia: ");
-        donGia = Double.parseDouble(sc.nextLine().trim().replace(",", "."));
-        System.out.print("Nhap so luong: ");
-        soLuong = Integer.parseInt(sc.nextLine().trim());
-        System.out.print("Nhap thue: ");
-        thue = Double.parseDouble(sc.nextLine().trim().replace(",", "."));
+    public void nhapThongTin() throws DuLieuKhongHopLeException {
+        nhapThongTinChung(true);
+        try {
+            System.out.print("Nhap thue: ");
+            setThue(Double.parseDouble(sc.nextLine().trim().replace(",", ".")));
+        } catch (NumberFormatException e) {
+            throw new DuLieuKhongHopLeException("Thue nhap vao khong hop le!");
+        }
     }
 
     @Override
